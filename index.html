@@ -1,132 +1,100 @@
 <!DOCTYPE html>
-<html lang="th">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 📍 รหัสยืนยันความเป็นเจ้าของเว็บจาก Google Search Console -->
-    <meta name="google-site-verification" content="t57P8Y0t9bfU2rbLzCsBSH9joZ1OnlHda0jp7vnaXbc" />
-    
-    <!-- 🌐 แท็ก SEO สำหรับช่วยให้ค้นหาเจอบนกูเกิลได้ง่ายขึ้น -->
-    <title>Chirasin Market - แพลตฟอร์มลงประกาศเช่าพื้นที่โฆษณาและรับถ่ายวีดีโอ</title>
-    <meta name="description" content="บริการรับถ่ายวีดีโอระบบ OB Switching เริ่มต้น 3,900 บาท ฟรีค่าตัดต่อ และแพลตฟอร์มลงประกาศเช่าพื้นที่โฆษณาออนไลน์ที่ดีที่สุด">
-    <meta name="keywords" content="รับถ่ายวีดีโอ, ถ่ายวีดีโอ 3900, OB Switching, เช่าพื้นที่โฆษณา, ลงประกาศฟรี">
-    
-    <script src="https://tailwindcss.com"></script>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>body { font-family: 'Sarabun', sans-serif; }</style>
-</head>
-<body class="bg-slate-50 min-h-screen p-4 md:p-8 antialiased text-slate-800">
-    <div class="max-w-2xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        
-        <!-- 📄 หน้าที่ 1: ข้อมูลและรายละเอียดการขาย -->
-        <div id="pageOne" class="space-y-5">
-            <h2 class="text-xl font-bold border-b pb-3">ข้อมูลการขายและรายละเอียด (หน้า 1/2)</h2>
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-sm font-semibold mb-1">หัวข้อประกาศ</label>
-                    <input type="text" id="adTitle" value="รับถ่ายวีดีโอสามพันเก้า โปรสุดคุ้ม" class="w-full h-11 px-4 border rounded-lg text-sm focus:outline-none focus:border-blue-500" />
-                </div>
-                <div>
-                    <div class="flex justify-between mb-1">
-                        <label class="text-sm font-semibold">รายละเอียด</label>
-                        <span id="charCount" class="text-xs text-slate-400">0/1500 ตัวอักษร</span>
-                    </div>
-                    <textarea id="adDesc" oninput="document.getElementById('charCount').innerText=this.value.length+'/1500 ตัวอักษร'" class="w-full p-4 border rounded-lg text-sm h-32 focus:outline-none focus:border-blue-500">รับถ่ายวีดีโอ กล้อง OB Switching ราคาถูก&#10;รับถ่ายวีดีโอระบบ OB Switching พร้อม ถ่ายทอดสดออกจอโปรเจ็คเตอร์ รับถ่ายทอดสดไลฟ์สดฯลฯ&#10;งานไม่เกิน 5 ชั่วโมง 7,500 งานเต็มวัน 08.00-17.00 น.ราคา 9,000 บาท&#10;ขอขอบพระคุณลูกค้าที่เรียกใช้บริการ รับถ่ายวีดีโอ3,900 ฟรีค่าตัดต่อ&#10;เว็บไซต์ - https://google.com</textarea>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 mb-1">จังหวัดผู้ขาย</label>
-                    <select id="adProvince" class="w-full h-11 px-3 border rounded-lg text-sm bg-white focus:outline-none focus:border-blue-500">
-                        <option value="กรุงเทพมหานคร">กรุงเทพมหานคร</option>
-                        <option value="นนทบุรี">นนทบุรี</option>
-                        <option value="ชลบุรี">ชลบุรี</option>
-                    </select>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-500 mb-1">ราคา</label>
-                        <input type="number" id="adPrice" value="3900" class="w-full h-11 px-4 border rounded-lg text-sm" />
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-500 mb-1">เบอร์โทรศัพท์</label>
-                        <input type="tel" id="adPhone" value="0923866522" class="w-full h-11 px-4 border rounded-lg text-sm" />
-                    </div>
-                </div>
-            </div>
-            <button onclick="document.getElementById('pageOne').classList.add('hidden');document.getElementById('pageTwo').classList.remove('hidden');window.scrollTo({top:0});" class="w-full h-12 bg-slate-900 text-white font-bold rounded-xl text-sm mt-4 shadow-sm">ถัดไป</button>
-        </div>
-
-        <!-- 🖼️ หน้าที่ 2: ใส่ภาพสไลด์ 20 รูป และ วิดีโอ YouTube 5 บล็อก -->
-        <div id="pageTwo" class="hidden space-y-5">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h2 class="text-xl font-bold">รูปภาพและวิดีโอ (หน้า 2/2)</h2>
-                <button onclick="document.getElementById('pageTwo').classList.add('hidden');document.getElementById('pageOne').classList.remove('hidden');" class="text-xs text-blue-600 font-bold hover:underline">&lt; ย้อนกลับ</button>
-            </div>
-            
-            <div class="space-y-2">
-                <label class="block text-sm font-bold">อัปโหลดรูปภาพ (สูงสุด 20 รูป รูปแรกคือรูปปก)</label>
-                <div class="grid grid-cols-4 sm:grid-cols-5 gap-2" id="photoGrid">
-                    <div class="border-2 border-dashed border-slate-300 rounded-xl aspect-square flex flex-col items-center justify-center bg-slate-50 relative cursor-pointer">
-                        <input type="file" id="adImages" accept="image/*" multiple class="absolute inset-0 opacity-0 cursor-pointer" onchange="previewImages(event)" />
-                        <span class="text-2xl text-slate-400 font-light">+</span>
-                        <span class="text-[9px] text-slate-500 font-bold">เพิ่มรูป</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="space-y-2 pt-2">
-                <label class="block text-sm font-bold">ลิงก์วิดีโอ YouTube (ใส่ได้สูงสุด 5 บล็อก)</label>
-                <input type="text" id="yt1" placeholder="บล็อกที่ 1: ลิงก์วิดีโอ YouTube" class="w-full h-11 px-4 border rounded-xl text-sm focus:outline-none" />
-                <input type="text" id="yt2" placeholder="บล็อกที่ 2: ลิงก์วิดีโอ YouTube" class="w-full h-11 px-4 border rounded-xl text-sm focus:outline-none" />
-                <input type="text" id="yt3" placeholder="บล็อกที่ 3: ลิงก์วิดีโอ YouTube" class="w-full h-11 px-4 border rounded-xl text-sm focus:outline-none" />
-                <input type="text" id="yt4" placeholder="บล็อกที่ 4: ลิงก์วิดีโอ YouTube" class="w-full h-11 px-4 border rounded-xl text-sm focus:outline-none" />
-                <input type="text" id="yt5" placeholder="บล็อกที่ 5: ลิงก์วิดีโอ YouTube" class="w-full h-11 px-4 border rounded-xl text-sm focus:outline-none" />
-            </div>
-
-            <div class="border-t pt-5 space-y-3">
-                <button onclick="openAlert('เผยแพร่โฆษณาสำเร็จ', 'ประกาศโฆษณาของคุณถูกส่งเข้าสู่ระบบสาธารณะบนแพลตฟอร์มเรียบร้อยแล้ว')" class="w-full h-12 bg-emerald-600 text-white font-bold rounded-xl text-sm shadow-sm">เผยแพร่</button>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    <button onclick="openAlert('💎 โปรโมทประกาศ', 'ระบบทำการบันทึกข้อมูลและส่งคำขอตั้งค่าโปรโมทโฆษณาเรียบร้อย')" class="h-11 bg-amber-500 text-white font-bold rounded-xl text-xs">💎 โปรโมท</button>
-                    <button onclick="openAlert('⬆️ ดันประกาศสำเร็จ', 'ดันตำแหน่งประกาศขึ้นสู่รายการแรกสุดของหมวดหมู่เรียบร้อย')" class="h-11 bg-blue-600 text-white font-bold rounded-xl text-xs">⬆️ ดัน</button>
-                    <button onclick="openAlert('✏️ แก้ไขข้อมูล', 'ระบบเปิดสิทธิ์ให้เข้าแก้ไขรายละเอียดฟอร์มโฆษณาเรียบร้อย')" class="h-11 bg-slate-100 text-slate-700 font-bold rounded-xl text-xs">✏️ แก้ไข</button>
-                    <button onclick="openAlert('🗑️ ปิดประกาศโฆษณา', 'ระบบทำการซ่อนโพสต์โฆษณานี้ออกจากการแสดงผลชั่วคราว')" class="h-11 bg-rose-100 text-rose-600 font-bold rounded-xl text-xs">🗑️ ปิด</button>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- ป๊อปอัปสแตนด์บายรอใส่คิวอาร์โค้ด -->
-    <div id="alertModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-        <div class="bg-white w-full max-w-sm rounded-2xl p-6 shadow-xl text-center space-y-4">
-            <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mx-auto font-bold text-lg">✓</div>
-            <div>
-                <h3 id="modalTitle" class="font-extrabold text-lg text-slate-900"></h3>
-                <p id="modalBody" class="text-xs text-slate-500 mt-1"></p>
-            </div>
-            <div class="border border-dashed border-slate-300 rounded-xl p-4 bg-slate-50 text-slate-400 text-xs font-semibold">
-                📸 [ พื้นที่สำหรับวางคิวอาร์โค้ดชำระเงิน / ติดต่อแอดมิน ]
-            </div>
-            <button onclick="document.getElementById('alertModal').classList.add('hidden')" class="w-full h-11 bg-slate-900 text-white font-bold rounded-xl text-sm">ตกลง</button>
-        </div>
-    </div>
-
-    <script>
-        let filesArr = [];
-        function openAlert(t, b) {
-            document.getElementById("modalTitle").innerText = t;
-            document.getElementById("modalBody").innerText = b;
-            document.getElementById("alertModal").classList.remove("hidden");
-        }
-        function previewImages(e) {
-            const files = Array.from(e.target.files);
-            filesArr = [...filesArr, ...files].slice(0, 20);
-            const grid = document.getElementById("photoGrid");
-            grid.querySelectorAll(".custom-img").forEach(n => n.remove());
-            filesArr.forEach((f, i) => {
-                const reader = new FileReader();
-                reader.onload = function(evt) {
-                    const div = document.createElement("div");
-                    div.className = "custom-img relative border rounded-xl overflow-hidden aspect-square shadow-sm";
-                    div.innerHTML = `<img src="${evt.target.result}" class="w-full h-full object-cover">${i===0?'<span class="absolute bottom-1 left-1 bg-black/70 text-white text-[8px] px-1.5 py-0.5 rounded font-bold">รูปปก</span>':''}`;
-                    grid.insertBefore(div, grid.firstChild);
+<html lang="en">
+  <head>
+    <script>self["MonacoEnvironment"] = (function (paths) {
+          return {
+            globalAPI: false,
+            getWorkerUrl : function (moduleId, label) {
+              var result =  paths[label];
+              if (/^((http:)|(https:)|(file:)|(\/\/))/.test(result)) {
+                var currentUrl = String(window.location);
+                var currentOrigin = currentUrl.substr(0, currentUrl.length - window.location.hash.length - window.location.search.length - window.location.pathname.length);
+                if (result.substring(0, currentOrigin.length) !== currentOrigin) {
+                  var js = '/*' + label + '*/importScripts("' + result + '");';
+                  var blob = new Blob([js], { type: 'application/javascript' });
+                  return URL.createObjectURL(blob);
                 }
+              }
+              return result;
+            }
+          };
+        })({
+  "editorWorkerService": "/monacoeditorwork/editor.worker.bundle.js",
+  "typescript": "/monacoeditorwork/ts.worker.bundle.js",
+  "json": "/monacoeditorwork/json.worker.bundle.js",
+  "css": "/monacoeditorwork/css.worker.bundle.js",
+  "html": "/monacoeditorwork/html.worker.bundle.js",
+  "javascript": "/monacoeditorwork/ts.worker.bundle.js",
+  "less": "/monacoeditorwork/css.worker.bundle.js",
+  "scss": "/monacoeditorwork/css.worker.bundle.js",
+  "handlebars": "/monacoeditorwork/html.worker.bundle.js",
+  "razor": "/monacoeditorwork/html.worker.bundle.js"
+});</script>
+
+    <!-- Runtime config — must load before Vite injects module scripts into <head> -->
+    <script src="/api/frontend-config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' }</script>
+     <!-- Usercentrics CMP -->
+    <script type="application/javascript">
+      var isBypassEnabled = document.cookie.split(';').some(function(cookie) {
+        return cookie.trim().indexOf('no_cmp=') === 0;
+      });
+      var UC_UI_SUPPRESS_CMP_DISPLAY = isBypassEnabled;
+    </script>
+    <script src="https://accounts.google.com/gsi/client" async></script>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/logo_v3.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Build useful apps, fast with Base44."
+    />
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Base44">
+    <link rel="apple-touch-icon" href="/logo_v3.png">
+    <link rel="manifest" href="/manifest.json" />
+    <title>Base44</title>
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://app.base44.com" />
+    <meta property="og:title" content="Base44" />
+    <meta property="og:site_name" content="Base44" />
+    <meta property="og:description" content="Build useful apps, fast with Base44." />
+    <meta property="og:image" content="https://app.base44.com/link_preview_v3.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Base44 link preview" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://app.base44.com" />
+    <meta name="twitter:title" content="Base44" />
+    <meta name="twitter:description" content="Build useful apps, fast with Base44." />
+    <meta name="twitter:image" content="https://app.base44.com/link_preview_v3.png" />
+    <meta name="twitter:image:alt" content="Base44 link preview" />
+    <script type="module" crossorigin src="/static/index-D7erIPtx.js"></script>
+    <link rel="modulepreload" crossorigin href="/static/rolldown-runtime-CMxvf4Kt.js">
+    <link rel="modulepreload" crossorigin href="/static/preload-helper-zJ_50EbN.js">
+    <link rel="modulepreload" crossorigin href="/static/runtime-QtgwY_nV.js">
+    <link rel="modulepreload" crossorigin href="/static/backend-BCNQUiWB.js">
+    <link rel="modulepreload" crossorigin href="/static/errorReporting-CjycMA_m.js">
+    <link rel="modulepreload" crossorigin href="/static/vendor-react-CUzCXWdl.js">
+    <link rel="modulepreload" crossorigin href="/static/vendor-data-DzPVqTxi.js">
+    <link rel="modulepreload" crossorigin href="/static/vendor-utils-D1gCJUP_.js">
+    <link rel="modulepreload" crossorigin href="/static/axiosClient-C84jh9s_.js">
+    <link rel="modulepreload" crossorigin href="/static/base-CaC2M-fB.js">
+    <link rel="modulepreload" crossorigin href="/static/AuthAPI-wo-b5ARp.js">
+    <link rel="modulepreload" crossorigin href="/static/vendor-ui-CXMrUaoZ.js">
+    <link rel="stylesheet" crossorigin href="/static/index-CLEsXYLG.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
