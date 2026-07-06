@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chirasin Market - แพลตฟอร์มลงประกาศสองหน้า</title>
+    <!-- 📍 รหัสยืนยันความเป็นเจ้าของเว็บจาก Google Search Console -->
+    <meta name="google-site-verification" content="t57P8Y0t9bfU2rbLzCsBSH9joZ1OnlHda0jp7vnaXbc" />
+    
+    <!-- 🌐 แท็ก SEO สำหรับช่วยให้ค้นหาเจอบนกูเกิลได้ง่ายขึ้น -->
+    <title>Chirasin Market - แพลตฟอร์มลงประกาศเช่าพื้นที่โฆษณาและรับถ่ายวีดีโอ</title>
+    <meta name="description" content="บริการรับถ่ายวีดีโอระบบ OB Switching เริ่มต้น 3,900 บาท ฟรีค่าตัดต่อ และแพลตฟอร์มลงประกาศเช่าพื้นที่โฆษณาออนไลน์ที่ดีที่สุด">
+    <meta name="keywords" content="รับถ่ายวีดีโอ, ถ่ายวีดีโอ 3900, OB Switching, เช่าพื้นที่โฆษณา, ลงประกาศฟรี">
+    
     <script src="https://tailwindcss.com"></script>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>body { font-family: 'Sarabun', sans-serif; }</style>
@@ -123,10 +130,3 @@
                     div.innerHTML = `<img src="${evt.target.result}" class="w-full h-full object-cover">${i===0?'<span class="absolute bottom-1 left-1 bg-black/70 text-white text-[8px] px-1.5 py-0.5 rounded font-bold">รูปปก</span>':''}`;
                     grid.insertBefore(div, grid.firstChild);
                 }
-                reader.readAsDataURL(f);
-            });
-        }
-        document.getElementById("charCount").innerText = document.getElementById("adDesc").value.length + "/1500 ตัวอักษร";
-    </script>
-</body>
-</html>
